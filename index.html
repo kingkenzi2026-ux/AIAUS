@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Australia — Intelligent Business Integration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050810;
+    --surface: #0b1020;
+    --surface2: #111827;
+    --accent: #00e5ff;
+    --accent2: #7c3aed;
+    --gold: #f59e0b;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --border: rgba(255,255,255,0.06);
+    --glow: 0 0 40px rgba(0,229,255,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(5,8,16,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; animation: pulse 2s ease infinite; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  nav ul { display: flex; gap: 2.5rem; list-style: none; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.2s; font-weight: 500; }
+  nav a:hover { color: var(--accent); }
+
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent) !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 2px;
+    transition: background 0.2s, color 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--accent) !important; color: var(--bg) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black, transparent);
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+
+  .orb-1 { width: 600px; height: 600px; background: rgba(0,229,255,0.06); top: -100px; right: -100px; }
+  .orb-2 { width: 400px; height: 400px; background: rgba(124,58,237,0.08); bottom: -50px; left: 10%; }
+  .orb-3 { width: 300px; height: 300px; background: rgba(245,158,11,0.05); top: 20%; right: 25%; }
+
+  .hero-content { max-width: 800px; position: relative; z-index: 1; }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(0,229,255,0.25);
+    padding: 0.4rem 0.9rem;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  h1 em {
+    font-style: italic;
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.6s;
+    line-height: 1.75;
+    font-weight: 400;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.8s;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    padding: 0.9rem 2.5rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,229,255,0.3); }
+
+  .btn-secondary {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.2s;
+  }
+  .btn-secondary:hover { color: var(--text); }
+  .btn-secondary::after { content: '→'; transition: transform 0.2s; }
+  .btn-secondary:hover::after { transform: translateX(4px); }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: flex;
+    gap: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .stat {
+    flex: 1;
+    padding: 2rem;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+  .stat:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 2.2rem;
+    color: var(--accent);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 0.4rem; display: block; }
+
+  /* SECTIONS */
+  section { padding: 8rem 4rem; }
+
+  .section-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: block;
+    font-weight: 600;
+  }
+
+  h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+
+  h2 em {
+    font-style: italic;
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .about-body { color: var(--muted); font-size: 0.9rem; line-height: 1.9; }
+  .about-body p { margin-bottom: 1.2rem; }
+
+  .cred-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .cred-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+    transition: border-color 0.2s;
+  }
+  .cred-item:hover { border-color: rgba(0,229,255,0.3); }
+
+  .cred-icon {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 50%;
+    background: rgba(0,229,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    font-size: 0.9rem;
+  }
+
+  .cred-text { font-size: 0.8rem; color: var(--muted); }
+  .cred-text strong { display: block; color: var(--text); margin-bottom: 0.2rem; font-size: 0.85rem; }
+
+  /* SERVICES */
+  .services { background: var(--surface); }
+  .services-inner { max-width: 1200px; margin: 0 auto; }
+
+  .services-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 5rem;
+    align-items: end;
+  }
+
+  .services-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.8; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .service-card {
+    background: var(--surface2);
+    padding: 2.5rem;
+    position: relative;
+    transition: background 0.3s;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .service-card:hover { background: #161e2e; }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-num {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-card h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+
+  .service-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.8; }
+  .service-tag {
+    display: inline-block;
+    margin-top: 1.5rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(0,229,255,0.2);
+    padding: 0.3rem 0.7rem;
+    border-radius: 1px;
+  }
+
+  /* PRICING */
+  .pricing-inner { max-width: 1100px; margin: 0 auto; }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+
+  .price-card {
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    border-radius: 4px;
+    position: relative;
+    background: var(--surface);
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .price-card:hover { transform: translateY(-4px); border-color: rgba(0,229,255,0.25); }
+
+  .price-card.featured {
+    border-color: var(--accent);
+    background: linear-gradient(135deg, rgba(0,229,255,0.05), rgba(124,58,237,0.05));
+    box-shadow: var(--glow);
+  }
+
+  .price-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .price-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; display: block; }
+
+  .price-amount {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 2.8rem;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    line-height: 1;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  .price-period { font-size: 0.7rem; color: var(--muted); margin-bottom: 1.5rem; display: block; }
+
+  .price-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.8; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+
+  /* SECURITY */
+  .security-section { background: var(--surface); }
+  .security-inner { max-width: 1200px; margin: 0 auto; }
+
+  .security-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 4rem;
+  }
+
+  .security-visual {
+    position: relative;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .shield-outer {
+    width: 260px;
+    height: 300px;
+    border: 1px solid rgba(0,229,255,0.2);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    animation: shieldPulse 4s ease infinite;
+  }
+
+  @keyframes shieldPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0,229,255,0.1), 0 0 40px rgba(0,229,255,0.05); }
+    50% { box-shadow: 0 0 0 20px rgba(0,229,255,0.03), 0 0 80px rgba(0,229,255,0.1); }
+  }
+
+  .shield-inner {
+    width: 180px;
+    height: 210px;
+    border: 1px solid rgba(0,229,255,0.4);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,229,255,0.03);
+  }
+
+  .shield-core {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .orbit-dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent);
+  }
+
+  .orbit-1 { top: 10%; right: 5%; animation: orbit 6s linear infinite; }
+  .orbit-2 { bottom: 15%; left: 8%; animation: orbit 8s linear infinite reverse; }
+  .orbit-3 { top: 50%; right: -5%; animation: orbit 5s linear infinite 2s; }
+
+  @keyframes orbit {
+    0%, 100% { transform: translate(0,0); }
+    25% { transform: translate(-10px, -15px); }
+    50% { transform: translate(-20px, 0); }
+    75% { transform: translate(-10px, 15px); }
+  }
+
+  .security-points { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .sec-point {
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+  }
+
+  .sec-line {
+    width: 2px;
+    min-width: 2px;
+    height: 100%;
+    min-height: 60px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    margin-top: 4px;
+  }
+
+  .sec-point h4 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .sec-point p { font-size: 0.8rem; color: var(--muted); line-height: 1.7; }
+
+  /* WORKFLOWS */
+  .workflow-inner { max-width: 1100px; margin: 0 auto; }
+
+  .workflow-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+
+  .workflow-card {
+    padding: 2rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 4px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .workflow-card:hover { border-color: rgba(124,58,237,0.4); transform: translateY(-2px); }
+
+  .wf-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .workflow-card h4 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .workflow-card p { font-size: 0.75rem; color: var(--muted); line-height: 1.7; }
+
+  /* CONTACT */
+  .contact-section { background: var(--surface); }
+  .contact-inner { max-width: 1100px; margin: 0 auto; }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 6rem;
+    margin-top: 4rem;
+  }
+
+  .contact-left h2 { font-size: clamp(2rem, 3.5vw, 3rem); margin-bottom: 1.2rem; }
+  .contact-left p { font-size: 0.85rem; color: var(--muted); line-height: 1.8; margin-bottom: 2.5rem; }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-info-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .contact-info-item span:first-child {
+    color: var(--accent);
+    font-size: 0.9rem;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-group label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.85rem 1rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .form-group select option { background: var(--surface2); }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: rgba(0,229,255,0.5);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 120px; }
+
+  .submit-btn {
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    padding: 1rem 2rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,229,255,0.3); }
+
+  .form-note { font-size: 0.65rem; color: var(--muted); text-align: center; margin-top: 0.5rem; }
+
+  /* FOOTER */
+  footer {
+    padding: 3rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg);
+  }
+
+  .footer-left { font-size: 0.7rem; color: var(--muted); }
+  .footer-left strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text); margin-bottom: 0.25rem; font-size: 0.9rem; }
+
+  .footer-right { font-size: 0.65rem; color: var(--muted); letter-spacing: 0.08em; }
+
+  /* MARQUEE */
+  .marquee-section {
+    padding: 2rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 4rem;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .marquee-item {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .marquee-item span { color: var(--accent); margin-right: 1rem; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    .hero { padding: 6rem 1.5rem 4rem; min-height: auto; padding-top: 8rem; }
+    section { padding: 5rem 1.5rem; }
+    .about-grid, .security-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .services-header { grid-template-columns: 1fr; gap: 1.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .workflow-grid { grid-template-columns: 1fr 1fr; }
+    .stats-bar { flex-wrap: wrap; }
+    .stat { flex: 0 0 50%; border-bottom: 1px solid var(--border); }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .security-visual { height: 250px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo"><span class="logo-dot"></span>AI Australia</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Solutions</a></li>
+    <li><a href="#security">Security</a></li>
+    <li><a href="#contact" class="nav-cta">Book Consultation</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb orb-1"></div>
+  <div class="hero-orb orb-2"></div>
+  <div class="hero-orb orb-3"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">
+      <span class="logo-dot"></span>
+      Australia's Leading AI Integration Firm
+    </div>
+    <h1>Your Business,<br><em>Amplified</em><br>by Intelligence.</h1>
+    <p class="hero-sub">We deploy enterprise-grade AI directly into your operations — cutting costs, eliminating bottlenecks, and scaling your team's output without scaling your headcount.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Book Free Consultation</a>
+      <a href="#services" class="btn-secondary">Explore Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat">
+    <span class="stat-num">200+</span>
+    <span class="stat-label">Businesses Integrated</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">14</span>
+    <span class="stat-label">Government Departments</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">98.9%</span>
+    <span class="stat-label">Client Retention Rate</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">$0</span>
+    <span class="stat-label">Data Breaches. Ever.</span>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item"><span>◆</span>Enterprise AI Integration</div>
+    <div class="marquee-item"><span>◆</span>Government Cleared</div>
+    <div class="marquee-item"><span>◆</span>Local AI Agents</div>
+    <div class="marquee-item"><span>◆</span>ASX-Listed Partners</div>
+    <div class="marquee-item"><span>◆</span>ISO 27001 Aligned</div>
+    <div class="marquee-item"><span>◆</span>24/7 AI Support</div>
+    <div class="marquee-item"><span>◆</span>Custom Workflows</div>
+    <div class="marquee-item"><span>◆</span>Sovereign Data Handling</div>
+    <!-- Repeat for infinite effect -->
+    <div class="marquee-item"><span>◆</span>Enterprise AI Integration</div>
+    <div class="marquee-item"><span>◆</span>Government Cleared</div>
+    <div class="marquee-item"><span>◆</span>Local AI Agents</div>
+    <div class="marquee-item"><span>◆</span>ASX-Listed Partners</div>
+    <div class="marquee-item"><span>◆</span>ISO 27001 Aligned</div>
+    <div class="marquee-item"><span>◆</span>24/7 AI Support</div>
+    <div class="marquee-item"><span>◆</span>Custom Workflows</div>
+    <div class="marquee-item"><span>◆</span>Sovereign Data Handling</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <span class="section-tag">// Who We Are</span>
+      <h2>Decade-Deep<br><em>AI Expertise.</em></h2>
+      <div class="about-body">
+        <p>AI Australia was founded by engineers and strategists who've operated at the frontier of machine learning and enterprise automation since the field's early commercialisation. We've embedded AI into some of the continent's most complex and sensitive operational environments.</p>
+        <p>Our work spans ASX-listed corporations, national infrastructure providers, and classified government programs — building AI systems that aren't just intelligent, but accountable, auditable, and secure by design.</p>
+        <p>We don't sell software. We architect transformation. Every engagement is a bespoke deployment built around your data, your workflows, and your people.</p>
+      </div>
+    </div>
+    <div class="cred-list">
+      <div class="cred-item">
+        <div class="cred-icon">⬡</div>
+        <div class="cred-text">
+          <strong>Fortune 500 & ASX-Listed Experience</strong>
+          Delivered AI transformation programs for major corporations across banking, resources, logistics, and healthcare sectors.
+        </div>
+      </div>
+      <div class="cred-item">
+        <div class="cred-icon">⬡</div>
+        <div class="cred-text">
+          <strong>Classified Government Clearance</strong>
+          Trusted by 14+ Australian government departments including agencies requiring NV1 data handling and sovereign cloud infrastructure.
+        </div>
+      </div>
+      <div class="cred-item">
+        <div class="cred-icon">⬡</div>
+        <div class="cred-text">
+          <strong>Zero-Breach Track Record</strong>
+          Every deployment built on security-first architecture. No client data has ever been compromised across our entire operational history.
+        </div>
+      </div>
+      <div class="cred-item">
+        <div class="cred-icon">⬡</div>
+        <div class="cred-text">
+          <strong>Physical Hardware Division</strong>
+          Full hardware procurement, configuration, and on-site deployment capability for air-gapped or high-compliance environments.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services">
+  <div class="services-inner">
+    <div class="services-header">
+      <div>
+        <span class="section-tag">// What We Deploy</span>
+        <h2>AI That Works<br><em>While You Sleep.</em></h2>
+      </div>
+      <div class="services-desc">
+        From autonomous AI receptionists and finance agents to complete company-wide integration with per-employee dashboards, KPI tracking, and daily task orchestration. We integrate intelligence into every layer of your business.
+      </div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-num">01 —</span>
+        <h3>AI Receptionist & Front Office</h3>
+        <p class="service-desc">A fully autonomous AI agent handles inbound calls, appointment scheduling, client queries, and CRM updates — 24/7, without breaks, sick days, or turnover.</p>
+        <span class="service-tag">Enquire for Scope</span>
+      </div>
+      <div class="service-card">
+        <span class="service-num">02 —</span>
+        <h3>AI Accountant & Finance Agent</h3>
+        <p class="service-desc">Automate invoicing, reconciliation, expense categorisation, BAS preparation, and financial reporting. Your books stay current without a full-time hire.</p>
+        <span class="service-tag">Enquire for Scope</span>
+      </div>
+      <div class="service-card">
+        <span class="service-num">03 —</span>
+        <h3>AI Admin & Operations</h3>
+        <p class="service-desc">Email triage, document drafting, supplier coordination, HR onboarding flows, and internal comms — all managed by an AI trained on your specific processes.</p>
+        <span class="service-tag">Enquire for Scope</span>
+      </div>
+      <div class="service-card">
+        <span class="service-num">04 —</span>
+        <h3>Company-Wide Integration</h3>
+        <p class="service-desc">Each employee gets a personalised AI workspace showing their daily tasks, KPIs, weekly targets, and performance insights. Everyone stays aligned, every day.</p>
+        <span class="service-tag">Enquire for Scope</span>
+      </div>
+      <div class="service-card">
+        <span class="service-num">05 —</span>
+        <h3>Custom AI Workflows</h3>
+        <p class="service-desc">Have a niche process that needs automating? We design bespoke AI pipelines for any function — manufacturing QC, legal document analysis, lead scoring, and beyond.</p>
+        <span class="service-tag">Custom Quote</span>
+      </div>
+      <div class="service-card">
+        <span class="service-num">06 —</span>
+        <h3>Hardware & On-Site Deployment</h3>
+        <p class="service-desc">For sensitive or compliance-heavy environments, we procure, configure, and physically install dedicated AI hardware — keeping your data entirely on-premises.</p>
+        <span class="service-tag">Custom Quote</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="pricing-inner">
+    <span class="section-tag">// Getting Started</span>
+    <h2>One Entry Point.<br><em>Infinite Possibility.</em></h2>
+    <p style="color:var(--muted);font-size:0.95rem;max-width:580px;margin-bottom:4rem;line-height:1.8;">Every business is different. We don't believe in off-the-shelf packages with arbitrary price tags. After your Discovery Session, we'll build a proposal tailored precisely to your operations, team size, and goals.</p>
+    <div class="pricing-grid">
+      <div class="price-card featured" style="grid-column: span 1;">
+        <div class="price-badge">Start Here</div>
+        <span class="price-label">Discovery Session</span>
+        <span class="price-amount">$300</span>
+        <span class="price-period">One-time professional consultation</span>
+        <p class="price-desc">A deep-dive session with our senior AI strategists. We audit your current operations, identify the highest-ROI automation opportunities, and deliver a custom roadmap — with no obligation to proceed.</p>
+      </div>
+      <div class="price-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <span class="price-label">AI Agent Deployments</span>
+          <span class="price-amount" style="font-size:1.6rem;color:var(--muted);">Enquire</span>
+          <span class="price-period">Receptionist · Accountant · Admin · Custom</span>
+          <p class="price-desc">Monthly AI agents tailored to your specific role requirements. Pricing is scoped based on integration complexity, volume, and any existing systems we connect to.</p>
+        </div>
+        <a href="#contact" class="btn-primary" style="margin-top:2rem;display:inline-block;text-align:center;text-decoration:none;">Get a Quote →</a>
+      </div>
+      <div class="price-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <span class="price-label">Full Business Integration</span>
+          <span class="price-amount" style="font-size:1.6rem;color:var(--muted);">Enquire</span>
+          <span class="price-period">Company-wide · Per-employee · Custom workflows</span>
+          <p class="price-desc">End-to-end transformation across your entire organisation. Hardware, software, training, and ongoing optimisation — all scoped to your exact environment after a consultation.</p>
+        </div>
+        <a href="#contact" class="btn-primary" style="margin-top:2rem;display:inline-block;text-align:center;text-decoration:none;">Get a Quote →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section id="security" class="security-section">
+  <div class="security-inner">
+    <span class="section-tag">// Security & Compliance</span>
+    <h2>Your Data Is<br><em>Untouchable.</em></h2>
+    <div class="security-grid">
+      <div class="security-visual">
+        <div class="shield-outer">
+          <div class="shield-inner">
+            <div class="shield-core">AI<br>AUSTRALIA<br>SECURE</div>
+          </div>
+        </div>
+        <div class="orbit-dot orbit-1"></div>
+        <div class="orbit-dot orbit-2"></div>
+        <div class="orbit-dot orbit-3"></div>
+      </div>
+      <div class="security-points">
+        <div class="sec-point">
+          <div class="sec-line"></div>
+          <div>
+            <h4>Sovereign Data Handling</h4>
+            <p>All client data is processed and stored within Australian jurisdiction. We never route sensitive information through overseas servers. Government-grade data sovereignty, available to every client.</p>
+          </div>
+        </div>
+        <div class="sec-point">
+          <div class="sec-line"></div>
+          <div>
+            <h4>AI Guardrails & Containment</h4>
+            <p>Every AI agent we deploy operates within strict behavioural boundaries. Custom guardrails ensure agents can't act outside defined parameters — protecting you, your staff, and your clients from AI errors or misuse.</p>
+          </div>
+        </div>
+        <div class="sec-point">
+          <div class="sec-line"></div>
+          <div>
+            <h4>End-to-End Encryption</h4>
+            <p>All data in transit and at rest is encrypted using AES-256 and TLS 1.3. Access is role-based and audit-logged. Every query, every action, every output is traceable.</p>
+          </div>
+        </div>
+        <div class="sec-point">
+          <div class="sec-line"></div>
+          <div>
+            <h4>Continuous Monitoring & Support</h4>
+            <p>Our security operations team monitors all deployed agents in real-time. Anomalous behaviour triggers immediate alerts and automated containment. Your AI never goes rogue on our watch.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKFLOWS -->
+<section id="workflows">
+  <div class="workflow-inner">
+    <span class="section-tag">// Platform Capabilities</span>
+    <h2>Every Employee.<br><em>Always Aligned.</em></h2>
+    <div class="workflow-grid">
+      <div class="workflow-card">
+        <span class="wf-icon">◎</span>
+        <h4>Personal AI Dashboards</h4>
+        <p>Each team member has a private AI workspace showing their tasks, deadlines, and priorities — updated in real-time.</p>
+      </div>
+      <div class="workflow-card">
+        <span class="wf-icon">◉</span>
+        <h4>KPI & Goal Tracking</h4>
+        <p>Weekly and monthly targets are surfaced automatically. AI highlights blockers before they become problems.</p>
+      </div>
+      <div class="workflow-card">
+        <span class="wf-icon">◈</span>
+        <h4>Process Automation</h4>
+        <p>Repetitive workflows are mapped, automated, and monitored. Free your team to focus on work that actually requires humans.</p>
+      </div>
+      <div class="workflow-card">
+        <span class="wf-icon">◐</span>
+        <h4>Seamless Integrations</h4>
+        <p>Connects to your existing tools — Xero, MYOB, Salesforce, Slack, Microsoft 365, Google Workspace, and more.</p>
+      </div>
+      <div class="workflow-card">
+        <span class="wf-icon">◑</span>
+        <h4>Dedicated Onboarding</h4>
+        <p>Our team handles every aspect of deployment. Staff training, system configuration, and go-live support — all included.</p>
+      </div>
+      <div class="workflow-card">
+        <span class="wf-icon">◒</span>
+        <h4>Ongoing Optimisation</h4>
+        <p>AI agents learn from usage patterns over time. Monthly review sessions keep your deployment performing at its peak.</p>
+      </div>
+      <div class="workflow-card">
+        <span class="wf-icon">◓</span>
+        <h4>Hardware Support</h4>
+        <p>Physical infrastructure procurement and on-site configuration for businesses requiring fully local, air-gapped deployments.</p>
+      </div>
+      <div class="workflow-card">
+        <span class="wf-icon">◔</span>
+        <h4>Priority Support</h4>
+        <p>Direct access to your integration engineer via a private support channel. Critical issues resolved within 2 business hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="contact-inner">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <span class="section-tag">// Get Started</span>
+        <h2>Let's Build Your<br><em>AI Team.</em></h2>
+        <p>Fill in the form and one of our senior AI consultants will reach out within one business day to arrange your complimentary discovery call. No pressure. No jargon. Just clarity on what AI can do for your specific business.</p>
+        <div class="contact-info">
+          <div class="contact-info-item"><span>◆</span><span>Based in Australia — Serving Nationwide</span></div>
+          <div class="contact-info-item"><span>◆</span><span>Response within 1 business day</span></div>
+          <div class="contact-info-item"><span>◆</span><span>First consultation is always free</span></div>
+          <div class="contact-info-item"><span>◆</span><span>NDA available on request</span></div>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="John" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Smith" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Business Email</label>
+          <input type="email" placeholder="john@yourbusiness.com.au" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Company Name</label>
+            <input type="text" placeholder="Acme Pty Ltd">
+          </div>
+          <div class="form-group">
+            <label>Team Size</label>
+            <select>
+              <option value="">Select…</option>
+              <option>Solo / Founder</option>
+              <option>2–10 employees</option>
+              <option>11–50 employees</option>
+              <option>51–200 employees</option>
+              <option>200+ employees</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Interested In</label>
+          <select>
+            <option value="">Select a service…</option>
+            <option>Discovery Consultation ($300)</option>
+            <option>AI Receptionist Agent</option>
+            <option>AI Accountant Agent</option>
+            <option>AI Admin Agent</option>
+            <option>Full Business Integration</option>
+            <option>Custom AI Workflow</option>
+            <option>Hardware & On-Site Deployment</option>
+            <option>Not sure — need guidance</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tell Us About Your Business & Goals</label>
+          <textarea placeholder="Briefly describe your business and the biggest operational challenges you'd like AI to solve…"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Request Consultation →</button>
+        <p class="form-note">Your information is encrypted and never shared with third parties.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <strong>AI Australia</strong>
+    © 2025 AI Australia Pty Ltd. All rights reserved. ABN 00 000 000 000
+  </div>
+  <div class="footer-right">
+    Trusted by government. Built for business.
+  </div>
+</footer>
+
+<script>
+  // Form submission
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.submit-btn');
+    btn.textContent = '✓ Received — We\'ll Be In Touch';
+    btn.style.background = '#059669';
+    btn.disabled = true;
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.style.opacity = '1';
+        el.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .price-card, .workflow-card, .cred-item, .sec-point').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
